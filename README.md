@@ -51,19 +51,20 @@ Client Request
 ```
 ## 📦 Project Structure
 
+```text
 app/
 ├── ai/
-│   ├── answering.py        # RAG answer generation (Groq LLM)
-│   ├── chunking.py         # Text splitting logic
-│   ├── embeddings.py       # Embedding generation (sentence-transformers)
-│   ├── retrieval.py        # Semantic retrieval from ChromaDB
-│   ├── summarizer.py       # Summary generation (Groq LLM)
-│   └── vector_store.py     # ChromaDB client and operations
+│   ├── answering.py                 # RAG answer generation (Groq LLM)
+│   ├── chunking.py                  # Text splitting logic
+│   ├── embeddings.py                # Embedding generation (sentence-transformers)
+│   ├── retrieval.py                 # Semantic retrieval from ChromaDB
+│   ├── summarizer.py                # Summary generation (Groq LLM)
+│   └── vector_store.py              # ChromaDB client and operations
 ├── api/
 │   └── routes/
 │       └── document_routes.py
 ├── core/
-│   └── config.py           # Pydantic Settings (.env)
+│   └── config.py                    # Pydantic Settings (.env)
 ├── db/
 │   ├── base.py
 │   └── session.py
@@ -84,6 +85,7 @@ alembic/
 docker-compose.yml
 requirements.txt
 .env.example
+```
 
 ### ▶️ Running the Project
 
@@ -145,7 +147,7 @@ GROQ_API_KEY="your_groq_api_key_here"
 ### 📥 Example Requests
 
 1. Create a document
-   ` jsonPOST /documents/`
+   ` POST /documents/`
 
 ```JSON
 {
@@ -155,7 +157,7 @@ GROQ_API_KEY="your_groq_api_key_here"
 ```
 
 2. Ask a question
-   `jsonPOST /documents/1/ask`
+   `POST /documents/1/ask`
 
 ```json
 {
